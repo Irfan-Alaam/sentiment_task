@@ -8,8 +8,9 @@ nltk.download('punkt')
 nltk.download('stopwords')
 nltk.download('wordnet')
 
-
+NEGATIONS = {"not", "no", "nor", "never", "n't"}
 stop_words = set(stopwords.words('english'))
+stop_words=stop_words-NEGATIONS
 lemmatizer = WordNetLemmatizer()
 
 

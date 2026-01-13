@@ -5,9 +5,11 @@ from sklearn.model_selection import train_test_split
 from src.config import *
 from src.data_loader import load_data
 from src.preprocessing import clean_text
+from src.preprocessing import stop_words
 from src.feature_engineering import tfidf_features
-from src.models.naive_bayes import train_naive_bayes
+from src.models.naive_bayes import train_logistic_regression
 from src.models.deep_learning import build_dl_model
+from src.models.deep_learning import cross_validate_dl
 from src.evaluation import evaluate_model  
 
 os.makedirs("models_saved", exist_ok=True)
@@ -35,12 +37,12 @@ X_train, X_test, y_train, y_test = train_test_split(
 )
 
 X_train_tfidf, X_test_tfidf, vectorizer = tfidf_features(
-    X_train, X_test, MAX_FEATURES
+    X_train, X_test, stop_words
 )
 
 joblib.dump(vectorizer, "models_saved/tfidf_vectorizer.pkl")
 
-nb_model = train_naive_bayes(X_train_tfidf, y_train)
+nb_model = train_logistic_regression(X_train_tfidf, y_train)
 
 joblib.dump(nb_model, "models_saved/naive_bayes.pkl")
 
@@ -54,6 +56,13 @@ evaluate_model(
 
 X_train_dl = X_train_tfidf.toarray()
 X_test_dl = X_test_tfidf.toarray()
+print("\nDeep Learning Cross-Validation:")
+cross_validate_dl(
+    X_train_dl,
+    y_train.to_numpy(),
+    input_dim=X_train_dl.shape[1],
+    folds=3
+)
 
 dl_model = build_dl_model(X_train_dl.shape[1])
 dl_model.fit(

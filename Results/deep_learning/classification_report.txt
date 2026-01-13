@@ -1,0 +1,11 @@
+Deep Learning Accuracy: 0.7040
+
+              precision    recall  f1-score   support
+
+    negative       0.88      0.42      0.57        33
+     neutral       0.61      0.88      0.72        50
+    positive       0.81      0.71      0.76        42
+
+    accuracy                           0.70       125
+   macro avg       0.77      0.67      0.68       125
+weighted avg       0.75      0.70      0.69       125
